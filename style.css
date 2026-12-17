@@ -108,3 +108,74 @@ h1 em, h2 em { color: var(--lime); font-style: normal; text-shadow: 3px 3px 0 rg
   .footer { flex-direction: column; text-align: center; }
   .footer small { text-align: center; }
 }
+
+
+/* ELVANO STATION 2.0 - MASCOT EDITION */
+html { scroll-padding-top: 85px; }
+.hero {
+  min-height: 650px;
+  padding-bottom: 95px;
+  background: radial-gradient(ellipse at 78% 48%,rgba(8,120,255,.2),transparent 42%),linear-gradient(135deg,#05070c 54%,#09101d);
+}
+.hero-grid {
+  position:absolute; inset:0; opacity:.15; pointer-events:none;
+  background-image:linear-gradient(rgba(8,120,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(8,120,255,.18) 1px,transparent 1px);
+  background-size:55px 55px;
+}
+.hero-copy,.hero-mascot { position:relative; z-index:2; }
+.hero-kicker { color:var(--blue); font-weight:700; letter-spacing:4px; font-size:13px; margin:30px 0 5px; }
+.hero-signature { display:flex; align-items:center; gap:13px; margin-top:42px; letter-spacing:4px; font-weight:700; }
+.hero-signature i,.footer i { color:var(--orange); font-style:normal; }
+.hero-mascot { width:min(100%,440px); justify-self:center; min-height:440px; display:grid; place-items:center; }
+.mascot-frame {
+  position:relative; z-index:2; width:78%; padding:9px; background:var(--panel);
+  border:2px solid var(--blue); box-shadow:12px 12px 0 var(--lime),0 0 45px rgba(8,120,255,.2);
+  transform:rotate(2deg);
+}
+.mascot-frame img { display:block; width:100%; height:auto; }
+.mascot-glow { position:absolute; width:65%; aspect-ratio:1; border-radius:50%; background:rgba(8,120,255,.18); filter:blur(45px); }
+.mascot-orbit { position:absolute; width:95%; height:72%; border:1px solid rgba(8,120,255,.45); transform:rotate(-25deg); }
+.orbit-two { width:78%; height:95%; border-color:rgba(181,255,0,.4); transform:rotate(35deg); }
+.mascot-tag { position:absolute; z-index:3; padding:7px 12px; background:var(--black); border-left:3px solid var(--lime); color:var(--white); font-size:11px; font-weight:700; letter-spacing:3px; }
+.tag-top { top:9%; right:0; }
+.tag-bottom { bottom:9%; left:0; border-left-color:var(--orange); }
+.mascot-cross { position:absolute; color:var(--lime); font-size:28px; }
+.cross-one { top:15%; left:8%; }
+.cross-two { bottom:13%; right:8%; color:var(--blue); }
+.hero-bottom-label { position:absolute; bottom:22px; left:9%; color:#53627b; letter-spacing:4px; font-size:11px; font-weight:700; }
+.service-card { position:relative; overflow:hidden; }
+.service-number { position:absolute; top:13px; right:15px; color:#51617b; font-size:12px; font-weight:700; }
+.price-card { position:relative; overflow:hidden; }
+.price-index { position:absolute; top:10px; left:13px; color:#50617b; font-size:12px; }
+.price-unit { color:var(--muted); }
+.popular-label { position:absolute; top:0; right:0; padding:5px 10px; color:#07100a; background:var(--lime); font-size:10px; font-weight:900; letter-spacing:1px; }
+.price-accent { display:block; width:35px; height:3px; margin:20px auto 0; background:var(--blue); }
+.featured .price-accent { background:var(--lime); }
+.reward-visual { position:relative; min-height:260px; display:grid; place-items:center; }
+.reward-ring { position:absolute; width:230px; height:230px; border:1px dashed var(--blue); border-radius:50%; box-shadow:0 0 0 12px rgba(8,120,255,.04),0 0 0 25px rgba(181,255,0,.025); }
+.reward-star { position:absolute; top:8%; right:12%; color:var(--orange); font-size:32px; }
+.event-section { position:relative; overflow:hidden; }
+.event-mark { position:absolute; left:5%; top:15%; font-family:'Barlow Condensed',sans-serif; font-size:150px; font-weight:900; color:rgba(8,120,255,.06); }
+.floating-wa {
+  position:fixed; z-index:30; right:20px; bottom:20px; display:flex; align-items:center; gap:9px;
+  padding:10px 15px 10px 10px; background:var(--lime); color:#07100a;
+  font-family:'Barlow Condensed',sans-serif; font-weight:900; letter-spacing:1px;
+  box-shadow:0 5px 25px rgba(0,0,0,.4); clip-path:polygon(8% 0,100% 0,100% 78%,92% 100%,0 100%,0 22%);
+  transition:transform .2s;
+}
+.floating-wa:hover { transform:translateY(-4px); }
+.wa-symbol { display:grid; place-items:center; width:30px; height:30px; border:2px solid #07100a; border-radius:50%; font-family:Arial,sans-serif; font-weight:bold; }
+@media (max-width:850px) {
+  .hero { padding-bottom:80px; }
+  .hero-mascot { width:min(82%,390px); min-height:390px; margin-top:15px; }
+  .hero-bottom-label { left:0; right:0; text-align:center; }
+}
+@media (max-width:560px) {
+  .hero-mascot { width:88%; min-height:330px; }
+  .mascot-tag { font-size:9px; letter-spacing:2px; }
+  .hero-signature { justify-content:center; letter-spacing:3px; font-size:14px; }
+  .floating-wa { right:12px; bottom:12px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; }
+}
