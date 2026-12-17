@@ -1,9 +1,29 @@
 document.addEventListener('DOMContentLoaded', () => {
   const WA_NUMBER = '6281220262827';
-  const RATE_BY_CONSOLE = {
-    PS3: 5000,
-    PS4: 7000,
-    'Steam Deck': 7000
+
+  // Harga exact sesuai paket
+  const RENTAL_PRICES = {
+    PS3: {
+      1: 3000,
+      2: 6000,
+      3: 14000,
+      4: 18000,
+      5: 22000
+    },
+    PS4: {
+      1: 7000,
+      2: 14000,
+      3: 20000,
+      4: 26000,
+      5: 32000
+    },
+    'Steam Deck': {
+      1: 7000,
+      2: 14000,
+      3: 20000,
+      4: 26000,
+      5: 32000
+    }
   };
 
   // 1. Mobile Navigation Toggle
@@ -48,13 +68,89 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Tahun Otomatis di Footer
+  // 2. Pergantian Halaman Harga (Game Rental <-> WiFi)
+  const rentalPanel = document.getElementById('harga');
+  const wifiPanel = document.getElementById('wifi');
+
+  const showPricePage = (targetKey, updateHash = true) => {
+    const isRental = targetKey === 'rental';
+    const isWifi = targetKey === 'wifi';
+
+    if (!isRental && !isWifi) return;
+
+    document.body.classList.add('page-view-active');
+    if (rentalPanel) {
+      rentalPanel.classList.toggle('is-active-panel', isRental);
+    }
+    if (wifiPanel) {
+      wifiPanel.classList.toggle('is-active-panel', isWifi);
+    }
+
+    const activeEl = isRental ? rentalPanel : wifiPanel;
+    if (updateHash && activeEl) {
+      history.replaceState(null, '', isRental ? '#harga' : '#wifi');
+    }
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const resetToHome = (scrollToTop = true) => {
+    document.body.classList.remove('page-view-active');
+    if (rentalPanel) rentalPanel.classList.remove('is-active-panel');
+    if (wifiPanel) wifiPanel.classList.remove('is-active-panel');
+
+    if (scrollToTop) {
+      history.replaceState(null, '', '#home');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  document.querySelectorAll('.js-open-rental').forEach((el) => {
+    el.addEventListener('click', (event) => {
+      event.preventDefault();
+      showPricePage('rental');
+    });
+  });
+
+  document.querySelectorAll('.js-open-wifi').forEach((el) => {
+    el.addEventListener('click', (event) => {
+      event.preventDefault();
+      showPricePage('wifi');
+    });
+  });
+
+  document.querySelectorAll('.js-back-home').forEach((btn) => {
+    btn.addEventListener('click', () => resetToHome(true));
+  });
+
+  document.querySelectorAll('a[href="#home"]').forEach((homeLink) => {
+    homeLink.addEventListener('click', (event) => {
+      if (document.body.classList.contains('page-view-active')) {
+        event.preventDefault();
+        resetToHome(true);
+      }
+    });
+  });
+
+  const applyInitialHash = () => {
+    if (window.location.hash === '#harga') {
+      showPricePage('rental', false);
+    } else if (window.location.hash === '#wifi') {
+      showPricePage('wifi', false);
+    }
+  };
+
+  applyInitialHash();
+  window.addEventListener('hashchange', applyInitialHash);
+
+  // 3. Tahun Otomatis di Footer
   const yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // 3. Salin Patokan Alamat
+  // 4. Salin Patokan Alamat
   const copyBtn = document.getElementById('copyAddressBtn');
   const copyStatus = document.getElementById('copyStatus');
 
@@ -108,7 +204,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Kalkulator Estimasi Biaya & Pesan WA Otomatis
+  // 5. Kalkulator Estimasi Biaya & Pesan WA Otomatis
   const calcConsole = document.getElementById('calcConsole');
   const calcDuration = document.getElementById('calcDuration');
   const calcUnits = document.getElementById('calcUnits');
@@ -119,19 +215,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (calcConsole && calcDuration && calcUnits && calcTotal && calcBreakdown && calcWaBtn) {
     const formatRupiah = (angka) => 'Rp' + Math.round(angka).toLocaleString('id-ID');
 
-    const formatDurasi = (jam) => {
-      if (jam === 0.5) return '30 menit';
-      return String(jam).replace('.', ',') + ' jam';
-    };
-
     const updateEstimate = () => {
-      const selectedOption = calcConsole.options[calcConsole.selectedIndex];
       const consoleName = calcConsole.value;
-      const rate =
-        Number(selectedOption && selectedOption.dataset ? selectedOption.dataset.rate : 0) ||
-        RATE_BY_CONSOLE[consoleName] ||
-        0;
-      const duration = parseFloat(calcDuration.value) || 1;
+      const duration = parseInt(calcDuration.value, 10) || 1;
       const rawUnits = parseInt(calcUnits.value, 10);
       const units = Number.isNaN(rawUnits) ? 1 : Math.min(6, Math.max(1, rawUnits));
 
@@ -139,8 +225,10 @@ document.addEventListener('DOMContentLoaded', () => {
         calcUnits.value = String(units);
       }
 
-      const total = rate * duration * units;
-      const durasiTeks = formatDurasi(duration);
+      const priceMap = RENTAL_PRICES[consoleName] || RENTAL_PRICES.PS4;
+      const unitPrice = priceMap[duration] || priceMap[1] * duration;
+      const total = unitPrice * units;
+      const durasiTeks = duration >= 3 ? `${duration} jam (Paket Hemat)` : `${duration} jam`;
       const totalTeks = formatRupiah(total);
 
       calcTotal.textContent = totalTeks;

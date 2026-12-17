@@ -34,8 +34,13 @@ a {
   text-decoration: none;
 }
 
-button {
+button,
+input,
+select {
   font-family: inherit;
+}
+
+button {
   cursor: pointer;
 }
 
@@ -76,7 +81,7 @@ button {
 .nav {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 24px;
   font-weight: 700;
 }
 
@@ -85,8 +90,7 @@ button {
   transition: color 0.2s ease;
 }
 
-.nav a:hover,
-.text-link {
+.nav a:hover {
   color: var(--lime);
 }
 
@@ -112,14 +116,14 @@ button {
 
 /* Hero */
 .hero {
-  min-height: 650px;
+  min-height: 600px;
   position: relative;
   overflow: hidden;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
   gap: 35px;
-  padding: 75px 9% 95px;
+  padding: 70px 9% 90px;
   background:
     radial-gradient(ellipse at 78% 48%, rgba(8, 120, 255, 0.2), transparent 42%),
     linear-gradient(135deg, #05070c 54%, #09101d);
@@ -190,8 +194,8 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(54px, 7vw, 92px);
-  max-width: 650px;
+  font-size: clamp(54px, 7vw, 90px);
+  max-width: 640px;
   letter-spacing: -1px;
 }
 
@@ -205,8 +209,32 @@ h3 em {
 
 .hero-text {
   color: var(--muted);
-  max-width: 470px;
-  font-size: 20px;
+  max-width: 500px;
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.hero-text strong {
+  color: var(--white);
+}
+
+/* Marketing Hook Badges */
+.hero-hooks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.hook-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  background: rgba(13, 20, 36, 0.9);
+  border: 1px solid rgba(8, 120, 255, 0.45);
+  border-left: 3px solid var(--lime);
 }
 
 .hero-actions,
@@ -214,7 +242,7 @@ h3 em {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 28px;
+  margin-top: 20px;
 }
 
 .button {
@@ -249,7 +277,7 @@ h3 em {
   color: var(--white);
   letter-spacing: 4px;
   font-weight: 700;
-  margin-top: 38px;
+  margin-top: 32px;
 }
 
 .tagline i {
@@ -259,9 +287,9 @@ h3 em {
 
 /* Mascot Showcase */
 .hero-mascot {
-  width: min(100%, 440px);
+  width: min(100%, 430px);
   justify-self: center;
-  min-height: 440px;
+  min-height: 430px;
   display: grid;
   place-items: center;
 }
@@ -357,9 +385,57 @@ h3 em {
   font-weight: 700;
 }
 
-/* Sections */
+/* Sections & Dedicated Price Panels */
 .section {
-  padding: 85px 9%;
+  padding: 80px 9%;
+}
+
+[data-page-panel] {
+  display: none;
+}
+
+body.page-view-active [data-page-panel].is-active-panel {
+  display: block;
+}
+
+.panel-topbar {
+  max-width: 940px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.panel-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #07100a;
+  background: var(--lime);
+}
+
+.panel-pill-blue {
+  color: var(--white);
+  background: var(--blue);
+}
+
+.panel-back {
+  padding: 7px 14px;
+  background: transparent;
+  border: 1px solid rgba(166, 176, 194, 0.35);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.panel-back:hover {
+  color: var(--lime);
+  border-color: var(--lime);
 }
 
 .section-heading {
@@ -369,79 +445,27 @@ h3 em {
 }
 
 .section-heading h2,
-.split-section h2,
 .contact-section h2 {
   font-size: clamp(40px, 5vw, 62px);
 }
 
 .section-heading p:not(.eyebrow),
-.split-section p:not(.eyebrow),
 .contact-section p:not(.eyebrow) {
   color: var(--muted);
 }
 
-/* Services */
-.service-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-}
-
-.service-card {
-  position: relative;
-  overflow: hidden;
-  padding: 26px 22px;
-  background: var(--panel);
-  border-top: 3px solid var(--blue);
-  min-height: 215px;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.service-card:nth-child(even) {
-  border-color: var(--lime);
-}
-
-.service-card:hover {
-  transform: translateY(-5px);
-  background: var(--panel-2);
-}
-
-.service-number {
-  position: absolute;
-  top: 13px;
-  right: 15px;
-  color: #51617b;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.service-icon {
-  display: inline-block;
-  color: var(--lime);
-  font-size: 36px;
-  line-height: 1;
-}
-
-.service-card h3 {
-  font-size: 25px;
-}
-
-.service-card p {
-  color: var(--muted);
-  font-size: 16px;
-  margin: 0;
-}
-
-/* Price */
+/* Console Rental Price Grid */
 .price-section {
   background: #080d18;
+  border-top: 1px solid rgba(181, 255, 0, 0.25);
+  border-bottom: 1px solid rgba(181, 255, 0, 0.25);
 }
 
 .price-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
-  max-width: 900px;
+  max-width: 940px;
   margin: auto;
 }
 
@@ -449,7 +473,7 @@ h3 em {
   position: relative;
   overflow: hidden;
   text-align: center;
-  padding: 34px 16px 26px;
+  padding: 34px 18px 26px;
   background: var(--panel);
   border: 1px solid #1c2a42;
   transition: transform 0.2s ease, border-color 0.2s ease;
@@ -506,6 +530,36 @@ h3 em {
   color: var(--muted);
 }
 
+.package-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px dashed rgba(166, 176, 194, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.package-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: rgba(8, 13, 24, 0.75);
+  font-size: 15px;
+}
+
+.package-list span {
+  color: var(--muted);
+}
+
+.package-list b {
+  color: var(--white);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.5px;
+}
+
 .price-accent {
   display: block;
   width: 35px;
@@ -518,9 +572,89 @@ h3 em {
   background: var(--lime);
 }
 
+/* WiFi Price Grid */
+.wifi-section {
+  background: #070e1c;
+  border-top: 1px solid rgba(8, 120, 255, 0.4);
+  border-bottom: 1px solid rgba(8, 120, 255, 0.4);
+}
+
+.wifi-grid {
+  max-width: 940px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.wifi-card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 16px;
+  background: var(--panel);
+  border: 1px solid #1c2a42;
+  border-top: 3px solid var(--blue);
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.wifi-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--lime);
+}
+
+.wifi-card-featured {
+  grid-column: span 2;
+  border: 1px solid var(--lime);
+  border-top: 3px solid var(--lime);
+  background: linear-gradient(145deg, #0d1424, #11223b);
+}
+
+.wifi-tag {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.wifi-card strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 38px;
+  line-height: 1.05;
+  color: var(--lime);
+}
+
+.wifi-card small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.wifi-cta-box {
+  max-width: 940px;
+  margin: 28px auto 0;
+  padding: 20px 22px;
+  background: var(--panel);
+  border: 1px solid rgba(8, 120, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wifi-cta-box p {
+  margin: 0;
+  color: var(--muted);
+}
+
 /* Booking Calculator */
 .booking-calc {
-  max-width: 900px;
+  max-width: 940px;
   margin: 42px auto 0;
   padding: 28px 26px;
   background: var(--panel);
@@ -566,7 +700,6 @@ h3 em {
   background: #080d18;
   border: 1px solid #243554;
   color: var(--white);
-  font-family: 'Rajdhani', sans-serif;
   font-size: 17px;
   font-weight: 600;
   outline: none;
@@ -614,103 +747,6 @@ h3 em {
   text-align: center;
   font-size: 14px;
   margin-top: 22px;
-}
-
-/* Member Split */
-.split-section {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 35px;
-  align-items: center;
-  padding: 85px 12%;
-}
-
-.split-section > div:first-child {
-  max-width: 600px;
-}
-
-.member-perks {
-  list-style: none;
-  padding: 0;
-  margin: 18px 0 6px;
-  color: var(--white);
-  font-size: 16px;
-}
-
-.member-perks li {
-  position: relative;
-  padding-left: 18px;
-  margin-bottom: 6px;
-}
-
-.member-perks li::before {
-  content: '▸';
-  position: absolute;
-  left: 0;
-  color: var(--lime);
-}
-
-.text-link {
-  display: inline-block;
-  margin-top: 15px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.reward-visual {
-  position: relative;
-  min-height: 260px;
-  display: grid;
-  place-items: center;
-}
-
-.reward-ring {
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  border: 1px dashed var(--blue);
-  border-radius: 50%;
-  box-shadow: 0 0 0 12px rgba(8, 120, 255, 0.04), 0 0 0 25px rgba(181, 255, 0, 0.025);
-}
-
-.reward-star {
-  position: absolute;
-  top: 8%;
-  right: 12%;
-  color: var(--orange);
-  font-size: 32px;
-}
-
-.reward-stamp {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 220px;
-  height: 220px;
-  background: rgba(5, 7, 12, 0.85);
-  border: 3px solid var(--lime);
-  outline: 2px solid var(--blue);
-  outline-offset: 8px;
-  transform: rotate(-7deg);
-  color: var(--lime);
-}
-
-.reward-stamp span {
-  letter-spacing: 5px;
-}
-
-.reward-stamp strong {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 42px;
-  color: var(--white);
-  line-height: 1.05;
-}
-
-.reward-stamp small {
-  letter-spacing: 2px;
 }
 
 /* Event & Upcoming Event Card */
@@ -952,6 +988,7 @@ h3 em {
     margin-right: auto;
   }
 
+  .hero-hooks,
   .hero-actions {
     justify-content: center;
   }
@@ -968,34 +1005,26 @@ h3 em {
     text-align: center;
   }
 
-  .service-grid {
+  .wifi-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .split-section {
-    padding: 70px 8%;
   }
 }
 
 @media (max-width: 720px) {
-  .calc-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .calc-result {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .calc-result .button {
-    width: 100%;
-    text-align: center;
-  }
-
+  .price-grid,
+  .calc-grid,
   .event-highlights {
     grid-template-columns: 1fr;
   }
 
+  .calc-result,
+  .wifi-cta-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .calc-result .button,
+  .wifi-cta-box .button,
   .event-actions .button {
     width: 100%;
     text-align: center;
@@ -1018,38 +1047,19 @@ h3 em {
   }
 
   h1 {
-    font-size: 55px;
+    font-size: 52px;
   }
 
   .section {
     padding: 65px 6%;
   }
 
-  .service-grid,
-  .price-grid,
-  .split-section {
+  .wifi-grid {
     grid-template-columns: 1fr;
   }
 
-  .service-card {
-    min-height: auto;
-  }
-
-  .split-section {
-    text-align: center;
-  }
-
-  .member-perks li {
-    padding-left: 0;
-  }
-
-  .member-perks li::before {
-    position: static;
-    margin-right: 6px;
-  }
-
-  .reward-visual {
-    margin-top: 15px;
+  .wifi-card-featured {
+    grid-column: span 1;
   }
 
   .hero-mascot {
